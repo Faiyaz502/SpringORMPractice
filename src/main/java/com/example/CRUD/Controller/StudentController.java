@@ -1,6 +1,7 @@
 package com.example.CRUD.Controller;
 
 
+import com.example.CRUD.DTO.StudentDTO;
 import com.example.CRUD.Entity.Department;
 import com.example.CRUD.Entity.Student;
 import com.example.CRUD.Services.DepartmentService;
@@ -8,7 +9,9 @@ import com.example.CRUD.Services.StudentService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/students")
@@ -21,7 +24,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public Student create(@Valid @RequestBody Student st){
+    public StudentDTO create(@Valid @RequestBody StudentDTO st){
 
         return service.save(st);
     }
@@ -34,23 +37,34 @@ public class StudentController {
     }
 
     @GetMapping
-    public List<Student> getAll(){
-        return service.findAll();
+    public Set<StudentDTO> getAll(){
+
+      return service.getAllStudent();
 
     }
 
     @GetMapping("/{id}")
-    public Student getById(@PathVariable Long id){
-        return service.findById(id).orElse(null);
+    public StudentDTO getById(@PathVariable Long id){
+        return service.getStudentById(id) ;
 
     }
 
     @PutMapping("/{id}")
-    public Student update(@PathVariable Long id , @Valid @RequestBody Student st){
+    public StudentDTO update(@PathVariable Long id , @Valid @RequestBody StudentDTO st){
 
         st.setId(id);
         return service.save(st);
 
+    }
+
+    @GetMapping("/student/{id}")
+    public StudentDTO getStudentById(@PathVariable Long id ){
+        return service.getStudentById(id);
+    }
+
+    @GetMapping("/student/all")
+    public Set<StudentDTO> getAllStudents(){
+        return service.getAllStudent();
     }
 
 

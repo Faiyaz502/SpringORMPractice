@@ -17,7 +17,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@EqualsAndHashCode(callSuper = true)
+
+@EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = true)
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -51,7 +52,8 @@ public class Student extends BaseEntity {
 
     @ManyToOne
     @JoinColumn(name = "department_id")
-    @JsonIgnoreProperties("students")
+//    @JsonIgnoreProperties("students")
+    @ToString.Exclude
     private Department department;
 
 
@@ -61,6 +63,8 @@ public class Student extends BaseEntity {
             joinColumns = @JoinColumn(name = "student_id"),
             inverseJoinColumns = @JoinColumn(name = "course_id")
     )
+
+    @ToString.Exclude
     private Set<Course> courses = new HashSet<>();
 
 
